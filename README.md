@@ -38,7 +38,7 @@ Invoke skills via slash command (`/<skill-name>`), the skills menu (`/skills`), 
 | Office & documents | `docx`, `xlsx`, `pptx` |
 | Publishing | `medium-article-generator` |
 | Security | `python-owasp-reviewer` |
-| Quality, Verification & Review | `check-work`, `code-review`, `scientific-strategic-review-board`, `bib-audit` |
+| Quality, Verification & Review | `check-work`, `code-review`, `scientific-strategic-review-board`, `bib-audit`, `grant-proposal-assistant` |
 | Grok platform | `create-skill`, `help`, `imagine` |
 | Engineering lifecycle | 24 skills in `from-github-addyosmani-agent-skills/` |
 
@@ -160,6 +160,31 @@ Performs independent, evidence-based scientific and strategic reviews of researc
 - "Validate novelty and risks of this R&D initiative"
 
 **Best used for:** Pre-publication peer review, investment/funding decisions in science & tech, architecture reviews, research proposal validation, and improving the robustness of complex ideas.
+
+---
+
+## Grant Proposal Writing & Review
+
+### grant-proposal-assistant
+
+Guide creation and review of competitive NIH / NSF / foundation grant proposals. Enforces clear testable hypotheses, compelling significance, genuine innovation, feasible approaches, and independent aims. Applies reviewer-perspective thinking to preempt common study-section critiques.
+
+**Key features:**
+- 8-step workflow: mechanism constraints → core-questions audit → Specific Aims gold-standard check → Significance / Innovation / Approach section reviews → reviewer alignment → compliance
+- Four core questions every proposal must answer (hypothesis, why now, innovation, feasibility)
+- Detailed templates and checklists in `references/frameworks.md` (Specific Aims structure, Significance checklist, Approach per-aim template, common fatal critiques)
+- Explicit guardrails against fishing expeditions, aim dependency, vague innovation claims, and missing pitfalls/alternatives
+- Distinguishes R01 (12-page) vs R21/R03 (6-page) expectations
+
+**Trigger phrases (examples):**
+- "grant proposal" / "specific aims" / "R01" / "R21" / "K-series"
+- "significance section" / "innovation" / "approach" / "research strategy"
+- "study section" / "fundable hypothesis" / "reviewer-friendly structure"
+- "proposal critique" / "grant compliance" / "pre-submission review"
+
+**Example:** `examples/grant-proposal-assistant/` — full structured critique of the public NIAID Karplus R03 sample application (EmrE multidrug pump modeling), highlighting gaps relative to both R03 and R01 standards.
+
+**Source:** Adapted from the Claude skill at [majiayu000/claude-skill-registry grant-proposal-assistant](https://github.com/majiayu000/claude-skill-registry/blob/main/skills/data/grant-proposal-assistant/SKILL.md) and reformatted for the Grok skill system (frontmatter, progressive disclosure, references/).
 
 ---
 
@@ -327,3 +352,4 @@ See `skills/from-github-addyosmani-agent-skills/README.md` for provenance and up
 - **medium-article-generator:** Inspired by Sam Vaseghi’s Markdown–Pandoc pipeline in *The Quantastic Journal* (May/June 2026)
 - **bib-audit:** Adapted from [isaaccorley/skills bib-audit](https://github.com/isaaccorley/skills/tree/main/plugins/bib-audit) (MIT); style rules from John Owens (UC Davis) and Henning Schulzrinne (Columbia)
 - **healthcare-consult-slide-craft:** New custom skill for MBB-style healthcare consulting decks and infographics with deep NIH/NSF/Mayo OSPA grant compliance knowledge and agentic AI PI solution architecture (created via skill-creator)
+- **grant-proposal-assistant:** Adapted from the Claude skill published at [majiayu000/claude-skill-registry](https://github.com/majiayu000/claude-skill-registry/blob/main/skills/data/grant-proposal-assistant/SKILL.md); tailored for Grok with 8-step workflow, core-questions audit, and R01/R21/R03-aware checklists (created via skill-creator)
