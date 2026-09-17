@@ -1,6 +1,6 @@
 # Grok Custom Skills
 
-Custom skills for [Grok](https://x.ai) (xAI) — healthcare knowledge graphs, responsible AI documentation, office productivity, security review, critical analysis, publishing workflows, bibliography integrity, production engineering, and healthcare consulting presentations.
+Custom skills for [Grok](https://x.ai) (xAI) — healthcare knowledge graphs, responsible AI documentation, office productivity, security review, critical analysis, publishing workflows, bibliography integrity, production engineering, healthcare consulting presentations, and C4 architecture diagrams.
 
 ## Installation
 
@@ -34,7 +34,7 @@ Invoke skills via slash command (`/<skill-name>`), the skills menu (`/skills`), 
 | Category | Skills |
 |----------|--------|
 | Healthcare & KG | `rdf-kg-generator`, `rdf-infographic-skill`, `datacard-generator`, `okf-code2prompt-workflow`, `okf-repo-knowledge-generator`, `healthcare-consult-slide-craft` |
-| Diagramming | `drawio-skill` |
+| Diagramming | `drawio-skill`, `c4-architecture` |
 | Office & documents | `docx`, `xlsx`, `pptx` |
 | Publishing | `medium-article-generator` |
 | Security | `python-owasp-reviewer` |
@@ -271,6 +271,36 @@ Generate professional editable draw.io diagrams from natural language — archit
 
 ---
 
+### c4-architecture
+
+Generate software architecture documentation using the C4 model (Context, Container, Component, Deployment, Dynamic) as Mermaid diagrams. Picks the right abstraction level for the audience and writes focused markdown under `docs/architecture/`.
+
+**Key features:**
+- Levels 1–4 plus Dynamic request-flow diagrams in Mermaid C4 syntax
+- Audience routing (executives get Context; most teams get Context + Container)
+- Built-in anti-patterns: containers vs components, individual message topics, external systems as black boxes
+- Microservices, event-driven, CQRS, API gateway, AWS, Kubernetes, and multi-region patterns
+- Reference docs: syntax guide, common mistakes checklist, advanced patterns
+
+**Trigger phrases (examples):**
+- "architecture diagram" / "C4 diagram" / "system context"
+- "container diagram" / "component diagram" / "deployment diagram"
+- "document architecture" / "visualize architecture"
+- "diagram the sign-in flow" / "microservices container diagram"
+
+**Default output files:**
+- `docs/architecture/c4-context.md`
+- `docs/architecture/c4-containers.md`
+- `docs/architecture/c4-components-{feature}.md`
+- `docs/architecture/c4-deployment.md`
+- `docs/architecture/c4-dynamic-{flow}.md`
+
+**References included:** `c4-syntax.md`, `common-mistakes.md`, `advanced-patterns.md`.
+
+**Source:** Adapted from [softaworks/agent-toolkit c4-architecture](https://github.com/softaworks/agent-toolkit/tree/main/skills/c4-architecture) and reformatted for the Grok skill system (frontmatter, progressive disclosure, references/).
+
+---
+
 ### okf-code2prompt-workflow
 
 Integrated pipeline combining code2prompt (codebase ingestion + filtering + token management) with OKF concept generation. Produces rich Open Knowledge Format bundles from any repository.
@@ -346,6 +376,7 @@ See `skills/from-github-addyosmani-agent-skills/README.md` for provenance and up
 - **RDF skills:** Adapted and extended from [OpenLinkSoftware/ai-agent-skills](https://github.com/OpenLinkSoftware/ai-agent-skills) (`kg-generator`, `rdf-infographic-skill`)
 - **Data Cards:** Based on the [Google PAIR Data Cards Playbook](https://sites.research.google/datacardsplaybook/)
 - **Draw.io diagrams:** Adapted from [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill)
+- **C4 architecture:** Adapted from [softaworks/agent-toolkit c4-architecture](https://github.com/softaworks/agent-toolkit/tree/main/skills/c4-architecture)
 - **Engineering lifecycle:** Vendored from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
 - **Office skills (`docx`, `xlsx`, `pptx`):** Grok built-in document skills
 - **Scientific & Strategic Review Board:** New custom skill for rigorous, board-style critique of research, architecture, and strategic proposals (created via skill-creator)
