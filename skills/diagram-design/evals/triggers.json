@@ -1,0 +1,7 @@
+{
+  "skill": "diagram-design",
+  "test_cases": [
+    {"input": "draw an architecture diagram", "should_trigger": true},
+    {"input": "write Python code", "should_trigger": false}
+  ]
+}

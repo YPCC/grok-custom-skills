@@ -1,0 +1,6 @@
+{
+  "skill": "diagram-design",
+  "test_cases": [
+    {"name": "architecture", "input": "Make an architecture diagram of frontend, backend, database", "assertions": ["HTML+SVG", "editorial style", "type-architecture"]}
+  ]
+}
